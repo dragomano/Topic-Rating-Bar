@@ -197,33 +197,32 @@ function template_bar_below() {}
 
 function template_best_topics_above(): void
 {
-	global $txt, $settings, $context, $scripturl;
+	global $txt, $context, $scripturl;
+
+	$topic = $context['best_topic'];
 
 	echo '
-	<div id="best_topics">
-		<div class="cat_bar">
-			<h3 class="catbg">', $txt['tr_best_topic'], '</h3>
+	<section id="best_topics" class="trb-best-topic" aria-labelledby="trb-best-topic-heading">
+		<div class="cat_bar trb-best-topic__header">
+			<h3 class="catbg" id="trb-best-topic-heading">', $txt['tr_best_topic'], '</h3>
+			<a class="trb-best-topic__more" href="', $scripturl, '?action=rating">', $txt['tr_other_topics'], '</a>
 		</div>
-		<div>
-			<div class="up_contain">
-				<div class="board_icon">
-					<img alt="*" src="', $settings['default_images_url'], '/trb/best_topic.png">
-				</div>
-				<div class="info">
-					<p class="floatleft board_description">', $context['best_topic']['topic'], '<br>
-					', $txt['tr_rating'], ' ', $context['best_topic']['rating'], '</p>
-					<p class="floatright"><a href="', $scripturl, '?action=rating">', $txt['tr_other_topics'], '</a></p>
-				</div>
-				<div class="board_stats">
-					<p>', $txt['replies'], ': ', $context['best_topic']['replies'], '<br>', $txt['tr_votes'], ': ', $context['best_topic']['votes'], '</p>
-				</div>
-				<div class="lastpost lpr_border">
-					<p><strong>', $txt['last_post'], ':</strong> ', $context['best_topic']['time'], '<br>
-					', $context['best_topic']['last_post'], ' ', $txt['by'], ' ', $context['best_topic']['member'], '</p>
-				</div>
+		<div class="trb-best-topic__body">
+			<div>
+				<p class="trb-best-topic__title">', $topic['topic'], '</p>
+				<ul class="trb-best-topic__stats">
+					<li>', $txt['tr_rating'], ' <strong>', $topic['rating'], '</strong></li>
+					<li>', $txt['replies'], ': ', $topic['replies'], '</li>
+					<li>', $txt['tr_votes'], ': ', $topic['votes'], '</li>
+				</ul>
+			</div>
+			<div class="trb-best-topic__lastpost">
+				<p><strong>', $txt['last_post'], '</strong></p>
+				<p>', $topic['last_post'], ' ', $txt['by'], ' ', $topic['member'], '</p>
+				<p class="trb-best-topic__time">', $topic['time'], '</p>
 			</div>
 		</div>
-	</div>';
+	</section>';
 }
 
 function template_best_topics_below() {}
