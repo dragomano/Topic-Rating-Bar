@@ -466,7 +466,7 @@ final class TopicRatingBar
 			$this->prepareBestTopic();
 
 			if (! empty($context['best_topic']))	{
-				loadTemplate('TopicRatingBar');
+				loadTemplate('TopicRatingBar', 'trb_styles');
 
 				// Make sure our block is placed above the portal blocks
 				if (isset($context['template_layers'][2]) && $context['template_layers'][2] === 'portal') {
