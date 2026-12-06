@@ -97,13 +97,10 @@
 
 .trb-best-topic {
 	margin-block-end: 1rem;
-	border: 1px solid var(--daisy-edge, #ddd);
-	border-radius: var(--radius-box, 6px);
-	background: var(--color-base-100, #fff);
 	overflow-wrap: anywhere;
 }
 
-.trb-best-topic__header.cat_bar {
+div.trb-best-topic__header.cat_bar {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -111,22 +108,21 @@
 	gap: 0.25rem 1rem;
 	margin: 0;
 	padding: 0.625rem 0.875rem;
-	border-start-start-radius: inherit;
-	border-start-end-radius: inherit;
 }
 
 .trb-best-topic__header h3.catbg {
 	padding: 0;
+	overflow: visible;
 }
 
-.trb-best-topic__more:any-link {
-	color: var(--color-base-content, #fff);
-	font-size: 0.875em;
-	text-decoration: underline;
-	text-underline-offset: 0.15em;
+.trb-best-topic__header .trb-best-topic__more:any-link {
+	margin: 0;
+	font-size: 0.8em;
+	font-weight: normal;
+	line-height: inherit;
 }
 
-.trb-best-topic__body {
+.trb-best-topic__body.roundframe {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
 	align-items: start;
@@ -141,18 +137,17 @@
 
 .trb-best-topic__stats {
 	display: flex;
-	flex-wrap: wrap;
-	gap: 0.2rem 0.75rem;
+	flex-direction: column;
+	gap: 0.2rem;
 	margin-block-start: 0.25rem;
 }
 
 .trb-best-topic__lastpost {
 	padding-inline-start: 0.75rem;
-	border-inline-start: 2px solid var(--daisy-edge, #ddd);
+	border-inline-start: 2px solid color-mix(in srgb, currentColor 24%, transparent);
 }
 
 .trb-best-topic__stats, .trb-best-topic__time {
-	color: var(--daisy-muted, #555);
 	font-size: 0.875em;
 }
 

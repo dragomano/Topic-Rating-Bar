@@ -205,20 +205,20 @@ function template_best_topics_above(): void
 	<section id="best_topics" class="trb-best-topic" aria-labelledby="trb-best-topic-heading">
 		<div class="cat_bar trb-best-topic__header">
 			<h3 class="catbg" id="trb-best-topic-heading">', $txt['tr_best_topic'], '</h3>
-			<a class="trb-best-topic__more" href="', $scripturl, '?action=rating">', $txt['tr_other_topics'], '</a>
+			<a class="desc trb-best-topic__more" href="', $scripturl, '?action=rating">', $txt['tr_other_topics'], '</a>
 		</div>
-		<div class="trb-best-topic__body">
+		<div class="roundframe trb-best-topic__body">
 			<div>
 				<p class="trb-best-topic__title">', $topic['topic'], '</p>
 				<ul class="trb-best-topic__stats">
 					<li>', $txt['tr_rating'], ' <strong>', $topic['rating'], '</strong></li>
-					<li>', $txt['replies'], ': ', $topic['replies'], '</li>
 					<li>', $txt['tr_votes'], ': ', $topic['votes'], '</li>
 				</ul>
 			</div>
 			<div class="trb-best-topic__lastpost">
 				<p><strong>', $txt['last_post'], '</strong></p>
-				<p>', $topic['last_post'], ' ', $txt['by'], ' ', $topic['member'], '</p>
+				<p>', $topic['last_post'], '</p>
+				<p>', $txt['by'], ' ', $topic['member'], '</p>
 				<p class="trb-best-topic__time">', $topic['time'], '</p>
 			</div>
 		</div>
